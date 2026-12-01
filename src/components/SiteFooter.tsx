@@ -4,154 +4,108 @@ import { AfMark } from "@/components/AfMark";
 import { Arrow } from "@/components/Hero";
 import { localePath, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
-import { EMAIL, PHONE, PHONE_HREF, SOCIAL } from "@/lib/site";
-import { SocialIcon } from "@/components/SocialIcon";
-
-const SECTIONS = [
-  ["home", "top"],
-  ["about", "about"],
-  ["services", "services"],
-  ["projects", "projects"],
-  ["tools", "tools"],
-] as const;
+import { EMAIL, PHONE_HREF, SOCIAL } from "@/lib/site";
 
 /**
- * Closing block shared by every page, split in two: the street render as a
- * framed photograph on one side; the contact pitch with the three-step process,
- * contact details, section links and the copyright line on the other.
+ * Closing block shared by every page: a head row (the invitation and the main
+ * action), the street render as one wide photograph, then the directory (the
+ * mark with one line, four link columns) and the legal row.
  */
 export function SiteFooter({ lang, t }: { lang: Locale; t: Dictionary }) {
   const href = (path: string) => localePath(lang, path);
   const year = new Date().getFullYear();
+  const mailto = `mailto:${EMAIL}?subject=${encodeURIComponent(t.contact.mailSubject)}`;
+
+  const columns: { title: string; links: { label: string; href: string; external?: boolean }[] }[] = [
+    {
+      title: t.footer.navigate,
+      links: [
+        { label: t.nav.home, href: href("/#top") },
+        { label: t.nav.services, href: href("/#services") },
+        { label: t.nav.projects, href: href("/#projects") },
+      ],
+    },
+    {
+      title: t.nav.about,
+      links: [
+        { label: t.nav.about, href: href("/#about") },
+        { label: t.nav.tools, href: href("/#tools") },
+      ],
+    },
+    {
+      title: t.nav.contact,
+      links: [
+        { label: t.contact.email, href: mailto, external: true },
+        { label: t.contact.phone, href: PHONE_HREF, external: true },
+      ],
+    },
+    {
+      title: t.footer.social,
+      links: SOCIAL.filter((s) => s.href).map((s) => ({ label: s.label, href: s.href, external: true })),
+    },
+  ];
 
   return (
-    <footer id="contact" className="site-footer" aria-labelledby="contact-title">
-      {/* Left half: the street render, shown as a framed photograph with the coordinates. */}
-      <div className="footer-photo">
+    <footer id="contact" className="close-footer container" aria-labelledby="contact-title">
+      <div className="close-head">
+        <div>
+          <h2 id="contact-title">{t.contact.title}</h2>
+          <p className="close-lead">{t.contact.lead}</p>
+        </div>
+        <a href={mailto} className="btn btn-solid">
+          {t.contact.getInTouch} <Arrow />
+        </a>
+      </div>
+
+      <div className="close-media">
         <Image
           src="/images/footer-bg.jpg"
           alt=""
           fill
-          sizes="(max-width: 1023px) 100vw, 50vw"
+          sizes="(max-width: 1280px) 100vw, 1280px"
           className="object-cover"
           style={{ objectPosition: "58% 60%" }}
         />
-        <span className="footer-tick footer-tick-start" aria-hidden />
-        <span className="footer-tick footer-tick-end" aria-hidden />
-        <div className="footer-caption">
-          <Link href={href("/#top")} className="footer-logo" aria-label={t.nav.homeLabel}>
-            <AfMark className="footer-logo-mark" line={18} />
-          </Link>
-          <span className="footer-coords" dir="ltr">
-            43.8563° N · 18.4131° E
-          </span>
-        </div>
       </div>
 
-      {/* Right half: the contact pitch, details and links, top to bottom. */}
-      <div className="footer-content">
-        <div className="footer-intro">
-          <p className="eyebrow">{t.contact.eyebrow}</p>
-          <h2 id="contact-title">{t.contact.title}</h2>
-          <p className="contact-lead">{t.contact.lead}</p>
-          <ol className="contact-steps">
-            {t.contact.steps.map((step, i) => (
-              <li key={step.title}>
-                <span className="contact-step-no" dir="ltr">
-                  0{i + 1}
-                </span>
-                <div>
-                  <h3>{step.title}</h3>
-                  <p>{step.body}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-          <div className="contact-actions">
-            <a
-              href={`mailto:${EMAIL}?subject=${encodeURIComponent(t.contact.mailSubject)}`}
-              className="btn btn-solid"
-            >
-              {t.contact.getInTouch} <Arrow />
-            </a>
-            <a href={PHONE_HREF} className="btn btn-outline" dir="ltr">
-              {PHONE}
-            </a>
-          </div>
+      <div className="close-directory">
+        <div className="close-brand">
+          <Link href={href("/#top")} className="close-logo" aria-label={t.nav.homeLabel}>
+            <AfMark className="close-logo-mark" line={18} />
+            <bdi>Fatih Škrijelj</bdi>
+          </Link>
+          <p className="close-lede">{t.hero.subtitle}</p>
         </div>
-
-        <div className="footer-info">
-          <div className="footer-cell">
-            <p className="footer-label">{t.nav.contact}</p>
-            <dl className="footer-facts">
-              <div>
-                <dt>{t.contact.email}</dt>
-                <dd>
-                  <a href={`mailto:${EMAIL}`} dir="ltr">
-                    {EMAIL}
-                  </a>
-                </dd>
-              </div>
-              <div>
-                <dt>{t.contact.phone}</dt>
-                <dd>
-                  <a href={PHONE_HREF} dir="ltr">
-                    {PHONE}
-                  </a>
-                </dd>
-              </div>
-              <div>
-                <dt>{t.contact.location}</dt>
-                <dd>{t.contact.locationValue}</dd>
-              </div>
-            </dl>
-          </div>
-
-          <nav className="footer-cell" aria-label={t.footer.navigate}>
-            <p className="footer-label">{t.footer.navigate}</p>
-            <ul className="footer-links">
-              {SECTIONS.map(([key, anchor]) => (
-                <li key={key}>
-                  <Link href={href(`/#${anchor}`)}>{t.nav[key]}</Link>
+        {columns.map((col) => (
+          <nav key={col.title} className="close-col" aria-label={col.title}>
+            <h3>{col.title}</h3>
+            <ul>
+              {col.links.map((l) => (
+                <li key={l.label}>
+                  {l.external ? (
+                    <a
+                      href={l.href}
+                      {...(l.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                    >
+                      {l.label}
+                    </a>
+                  ) : (
+                    <Link href={l.href}>{l.label}</Link>
+                  )}
                 </li>
               ))}
             </ul>
           </nav>
-        </div>
+        ))}
+      </div>
 
-        <div className="footer-end">
-          <ul className="footer-social" aria-label={t.footer.social}>
-            {SOCIAL.map((item) => (
-              <li key={item.id}>
-                {item.href ? (
-                  <a
-                    href={item.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={item.label}
-                    title={item.label}
-                  >
-                    <SocialIcon id={item.id} />
-                  </a>
-                ) : (
-                  <span
-                    aria-label={`${item.label} (${t.footer.soon})`}
-                    title={`${item.label} · ${t.footer.soon}`}
-                    role="img"
-                  >
-                    <SocialIcon id={item.id} />
-                  </span>
-                )}
-              </li>
-            ))}
-          </ul>
-          <p className="footer-copy">
-            © {year} <bdi>Fatih Škrijelj</bdi>. {t.contact.rights}
-          </p>
-          <a href="#top" className="footer-top">
-            {t.footer.backToTop} <span aria-hidden>↑</span>
-          </a>
-        </div>
+      <div className="close-legal">
+        <p>
+          © {year} <bdi>Fatih Škrijelj</bdi>. {t.contact.rights}
+        </p>
+        <a href="#top" className="close-top">
+          {t.footer.backToTop} <span aria-hidden>↑</span>
+        </a>
       </div>
     </footer>
   );
