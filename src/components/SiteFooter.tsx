@@ -1,10 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { AfMark } from "@/components/AfMark";
+import { SocialIcon } from "@/components/SocialIcon";
 import { Arrow } from "@/components/Hero";
 import { localePath, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
-import { EMAIL, PHONE_HREF, SOCIAL } from "@/lib/site";
+import { EMAIL, PHONE, PHONE_HREF, SOCIAL } from "@/lib/site";
 
 /**
  * Closing block shared by every page: a head row (the invitation and the main
@@ -35,15 +36,19 @@ export function SiteFooter({ lang, t }: { lang: Locale; t: Dictionary }) {
     {
       title: t.nav.contact,
       links: [
-        { label: t.contact.email, href: mailto, external: true },
-        { label: t.contact.phone, href: PHONE_HREF, external: true },
+        // The address and number themselves, so they can be read and copied.
+        { label: EMAIL, href: mailto, external: true },
+        { label: PHONE, href: PHONE_HREF, external: true },
       ],
     },
-    {
-      title: t.footer.social,
-      links: SOCIAL.filter((s) => s.href).map((s) => ({ label: s.label, href: s.href, external: true })),
-    },
   ];
+
+  /** Each network's own colour, shown on hover. */
+  const brand: Record<(typeof SOCIAL)[number]["id"], string> = {
+    instagram: "#e4405f",
+    linkedin: "#0a66c2",
+    whatsapp: "#25d366",
+  };
 
   return (
     <footer id="contact" className="close-footer container" aria-labelledby="contact-title">
@@ -87,7 +92,8 @@ export function SiteFooter({ lang, t }: { lang: Locale; t: Dictionary }) {
                       href={l.href}
                       {...(l.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                     >
-                      {l.label}
+                      {/* Keeps the number and the address left-to-right on Arabic pages. */}
+                      <bdi>{l.label}</bdi>
                     </a>
                   ) : (
                     <Link href={l.href}>{l.label}</Link>
@@ -97,6 +103,25 @@ export function SiteFooter({ lang, t }: { lang: Locale; t: Dictionary }) {
             </ul>
           </nav>
         ))}
+        <nav className="close-col" aria-label={t.footer.social}>
+          <h3>{t.footer.social}</h3>
+          <ul className="close-social">
+            {SOCIAL.filter((s) => s.href).map((s) => (
+              <li key={s.id}>
+                <a
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={s.label}
+                  title={s.label}
+                  style={{ ["--brand" as string]: brand[s.id] }}
+                >
+                  <SocialIcon id={s.id} />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </div>
 
       <div className="close-legal">

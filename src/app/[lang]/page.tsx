@@ -126,7 +126,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             alt={t.about.portraitAlt}
             fill
             priority
-            sizes="200px"
+            sizes="(max-width: 1023px) 100vw, 40vw"
             className="object-cover"
             style={{ objectPosition: "50% 50%" }}
           />

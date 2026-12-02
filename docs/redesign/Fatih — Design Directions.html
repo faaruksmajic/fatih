@@ -1,0 +1,179 @@
+<!doctype html>
+<!--
+  Fatih Škrijelj — three redesign directions (Design Direction Advisor preview).
+  Not part of the site. Open this file directly in a browser.
+
+  Constants across all three (from docs/brand/README.md):
+  Type: Archivo (expanded 125% for display, normal for text) + Source Code Pro for labels
+  Accent: sand only (#c9a682 on dark, #8a6640 on paper) · square corners · 1px lines · no gradients in UI
+  Content: real renders from public/images, real copy from src/i18n/messages/en.json
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fatih — Design Directions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..700&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --img: ../../public/images; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #e9e6e0; color: #1d2024; font-family: "Archivo", sans-serif; padding: 48px 40px 80px; }
+  .mono { font-family: "Source Code Pro", monospace; font-weight: 500; font-size: 12px; letter-spacing: .02em; }
+  header.canvas-head { max-width: 1360px; margin: 0 auto 40px; display: flex; justify-content: space-between; align-items: end; gap: 40px; }
+  header.canvas-head h1 { font-stretch: 125%; font-weight: 300; font-size: 28px; text-transform: uppercase; letter-spacing: .01em; }
+  header.canvas-head p { max-width: 520px; color: #4a4d52; font-size: 15px; line-height: 1.55; }
+  .canvas { max-width: 1360px; margin: 0 auto; display: grid; gap: 56px; }
+  .cell { display: grid; grid-template-columns: 300px 1fr; gap: 32px; align-items: start; }
+  .cell-label { position: sticky; top: 24px; }
+  .cell-label .tag { color: #8a6640; }
+  .cell-label h2 { font-stretch: 125%; font-weight: 400; font-size: 22px; text-transform: uppercase; margin: 8px 0 4px; }
+  .cell-label .flag { color: #6e6c67; font-size: 13px; margin-bottom: 14px; }
+  .cell-label p { font-size: 14px; line-height: 1.55; color: #4a4d52; margin-bottom: 10px; }
+  .cell-label ul { list-style: none; display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px; }
+  .cell-label li { border: 1px solid rgb(29 32 36 / .2); padding: 3px 8px; }
+  .frame { aspect-ratio: 16 / 10; overflow: hidden; position: relative; outline: 1px solid rgb(29 32 36 / .15); container-type: inline-size; }
+  /* All sizes inside frames use cqw so each frame is a true scaled 1440-wide page. 1cqw = 14.4px at 1440 */
+
+  /* ───────── A · NACRT (Swiss editorial, paper) ───────── */
+  .a { background: #f3f0ea; color: #1d2024; height: 100%;
+       background-image: linear-gradient(rgb(29 32 36 / .05) 1px, transparent 1px), linear-gradient(90deg, rgb(29 32 36 / .05) 1px, transparent 1px);
+       background-size: 4cqw 4cqw; }
+  .a .bar { display: flex; justify-content: space-between; align-items: center; padding: 1.4cqw 3.3cqw; border-bottom: 1px solid rgb(29 32 36 / .16); font-size: .95cqw; }
+  .a .bar nav { display: flex; gap: 2.2cqw; }
+  .a .brand { font-stretch: 125%; font-weight: 500; text-transform: uppercase; font-size: 1.1cqw; letter-spacing: .04em; }
+  .a .grid { display: grid; grid-template-columns: 5fr 7fr; height: calc(100% - 4.4cqw); }
+  .a .left { padding: 4cqw 3.3cqw 3cqw; display: flex; flex-direction: column; justify-content: space-between; border-right: 1px solid rgb(29 32 36 / .16); }
+  .a .sheet { color: #8a6640; font-size: .95cqw; }
+  .a h3 { font-stretch: 125%; font-weight: 200; text-transform: uppercase; font-size: 5.6cqw; line-height: .95; letter-spacing: .005em; margin-top: 1.5cqw; }
+  .a .lead { font-size: 1.2cqw; line-height: 1.6; color: #4a4d52; max-width: 30cqw; margin-top: 2cqw; }
+  .a .tb { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid rgb(29 32 36 / .3); font-size: .85cqw; }
+  .a .tb div { padding: .8cqw 1cqw; border-right: 1px solid rgb(29 32 36 / .3); }
+  .a .tb div:last-child { border: 0; }
+  .a .tb b { display: block; color: #6e6c67; font-weight: 500; margin-bottom: .2cqw; }
+  .a .right { position: relative; padding: 4cqw 4.5cqw 4cqw 4cqw; }
+  .a .img { position: relative; height: 100%; background: url("../../public/images/hero-bg.png") 55% 45%/cover; }
+  .a .dim-h { position: absolute; left: 4cqw; right: 4.5cqw; top: 2.2cqw; border-top: 1px solid #8a6640; font-size: .8cqw; color: #8a6640; text-align: center; }
+  .a .dim-h::before, .a .dim-h::after { content: ""; position: absolute; top: -.5cqw; width: 1px; height: 1cqw; background: #8a6640; }
+  .a .dim-h::before { left: 0; } .a .dim-h::after { right: 0; }
+  .a .dim-h span { background: #f3f0ea; padding: 0 .6cqw; position: relative; top: -.65cqw; }
+  .a .dim-v { position: absolute; right: 2.4cqw; top: 4cqw; bottom: 4cqw; border-left: 1px solid #8a6640; }
+  .a .cap { position: absolute; left: 4cqw; bottom: 1.6cqw; font-size: .8cqw; color: #6e6c67; }
+
+  /* ───────── B · TIŠINA (quiet minimalism) ───────── */
+  .b { background: #f6f4f0; color: #2a2a28; height: 100%; position: relative; }
+  .b .bar { position: absolute; inset: 2.4cqw 4cqw auto; display: flex; justify-content: space-between; font-size: .9cqw; color: #6e6c67; }
+  .b .bar .brand { color: #2a2a28; font-stretch: 125%; text-transform: uppercase; letter-spacing: .08em; font-size: .9cqw; }
+  .b .obj { position: absolute; left: 34cqw; top: 13cqw; width: 50cqw; aspect-ratio: 16/9; background: url("../../public/images/project-atal-group.jpg") center/cover; }
+  .b .cap { position: absolute; left: 34cqw; top: calc(13cqw + 28.125cqw + 1.2cqw); font-size: .85cqw; color: #8a8780; display: flex; gap: 3cqw; }
+  .b .name { position: absolute; left: 4cqw; top: 13cqw; width: 24cqw; }
+  .b .name h3 { font-weight: 300; font-stretch: 100%; font-size: 1.9cqw; line-height: 1.25; letter-spacing: -.005em; }
+  .b .name p { font-size: 1.05cqw; line-height: 1.7; color: #6e6c67; margin-top: 1.6cqw; }
+  .b .name a { display: inline-block; margin-top: 2.2cqw; font-size: .9cqw; color: #8a6640; border-bottom: 1px solid #8a6640; padding-bottom: .2cqw; }
+  .b .idx { position: absolute; left: 4cqw; bottom: 2.4cqw; right: 4cqw; display: flex; justify-content: space-between; font-size: .85cqw; color: #a3a09a; }
+
+  /* ───────── C · MONOGRAFIJA (magazine editorial, dark) ───────── */
+  .c { background: #131a22; color: #eef1f4; height: 100%; position: relative; overflow: hidden; }
+  .c .ph { position: absolute; inset: 0 0 0 30cqw; background: url("../../public/images/hero-bg.png") 60% 45%/cover; }
+  .c .ph::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #131a22 0%, rgb(19 26 34 / 0) 35%); }
+  .c .bar { position: absolute; inset: 0 0 auto; z-index: 3; display: flex; justify-content: space-between; padding: 1.6cqw 3.3cqw; font-size: .95cqw; }
+  .c .bar .brand { font-stretch: 125%; text-transform: uppercase; letter-spacing: .04em; }
+  .c .issue { position: absolute; z-index: 3; left: 3.3cqw; top: 7cqw; color: #c9a682; font-size: .95cqw; }
+  .c h3 { position: absolute; z-index: 3; left: 3cqw; bottom: 10cqw; font-stretch: 125%; font-weight: 700; text-transform: uppercase; font-size: 10.5cqw; line-height: .82; letter-spacing: -.02em; }
+  .c h3 span { display: block; font-weight: 200; }
+  .c .deck { position: absolute; z-index: 3; left: 3.3cqw; bottom: 3cqw; display: grid; grid-template-columns: 26cqw 1fr; gap: 4cqw; align-items: end; right: 3.3cqw; }
+  .c .deck p { font-size: 1.2cqw; line-height: 1.55; color: #bcc5cf; }
+  .c .deck .toc { display: flex; gap: 3cqw; justify-content: end; font-size: .9cqw; color: #bcc5cf; }
+  .c .deck .toc b { color: #c9a682; font-weight: 500; margin-right: .6cqw; }
+
+  .note { max-width: 1360px; margin: 56px auto 0; font-size: 14px; color: #4a4d52; border-top: 1px solid rgb(29 32 36 / .15); padding-top: 20px; }
+</style>
+</head>
+<body>
+<header class="canvas-head">
+  <h1>Fatih Škrijelj — three directions</h1>
+  <p>Same content, same fonts, same sand accent. Each frame is the first screen of the home page at 1440 wide. Pick one, or a blend, and I build it into the real site.</p>
+</header>
+
+<main class="canvas">
+  <section class="cell">
+    <div class="cell-label">
+      <span class="mono tag">Direction A</span>
+      <h2>Nacrt</h2>
+      <div class="flag">Swiss editorial · Pentagram, Vignelli</div>
+      <p>The whole site becomes a drawing sheet: tracing paper, a faint grid, a title block, dimension lines around the render. Light first, dark stays as the night version.</p>
+      <p>Pushes the existing "Precizan nacrt" brand idea all the way instead of hiding it behind a photo hero.</p>
+      <ul class="mono"><li>structural</li><li>technical</li><li>quiet</li></ul>
+    </div>
+    <div class="frame"><div class="a">
+      <div class="bar mono"><span class="brand">Fatih Škrijelj</span><nav><span>About</span><span>Services</span><span>Projects</span><span>Tools</span><span>Contact</span></nav><span>EN</span></div>
+      <div class="grid">
+        <div class="left">
+          <div>
+            <div class="sheet mono">Sheet A-01 — Home</div>
+            <h3>Fatih<br>Škrijelj</h3>
+            <p class="lead">I design homes and interiors and make the renders, from the first sketch to the build. Sarajevo, Bosnia and Herzegovina.</p>
+          </div>
+          <div class="tb mono">
+            <div><b>Discipline</b>Architecture</div>
+            <div><b>Built</b>10+ projects</div>
+            <div><b>Scale</b>1:1</div>
+          </div>
+        </div>
+        <div class="right">
+          <div class="dim-h mono"><span>Family house — 300 m²</span></div>
+          <div class="dim-v"></div>
+          <div class="img"></div>
+          <div class="cap mono">Fig. 01 — Render, view from the garden</div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="cell">
+    <div class="cell-label">
+      <span class="mono tag">Direction B</span>
+      <h2>Tišina</h2>
+      <div class="flag">Quiet minimalism · Kenya Hara, MUJI</div>
+      <p>Mostly empty warm paper. One render at a time, placed like an object on a table, with a small caption. The name is small; the work carries the page.</p>
+      <p>Feels calm and expensive. Works best when every render is strong.</p>
+      <ul class="mono"><li>calm</li><li>spacious</li><li>reverent</li></ul>
+    </div>
+    <div class="frame"><div class="b">
+      <div class="bar mono"><span class="brand">Fatih Škrijelj</span><span>Work &nbsp;&nbsp; About &nbsp;&nbsp; Contact</span></div>
+      <div class="name">
+        <h3>I design homes and interiors, and draw every detail so it can be built.</h3>
+        <p>Architecture student and former architectural technician. Sarajevo.</p>
+        <a class="mono">See the projects</a>
+      </div>
+      <div class="obj"></div>
+      <div class="cap mono"><span>01 / 04</span><span>ATAL Group Office Building</span><span>Commercial</span></div>
+      <div class="idx mono"><span>Architecture · Interiors · Renders</span><span>2026</span></div>
+    </div></div>
+  </section>
+
+  <section class="cell">
+    <div class="cell-label">
+      <span class="mono tag">Direction C</span>
+      <h2>Monografija</h2>
+      <div class="flag">Magazine editorial · Businessweek, NY Mag</div>
+      <p>The site reads like a printed monograph: huge heavy-and-thin type, full-bleed renders, each project presented as a feature story with an issue number and a table of contents.</p>
+      <p>The boldest of the three. Keeps the dark night palette.</p>
+      <ul class="mono"><li>bold</li><li>layered</li><li>photographic</li></ul>
+    </div>
+    <div class="frame"><div class="c">
+      <div class="ph"></div>
+      <div class="bar mono"><span class="brand">Fatih Škrijelj</span><span>Contents &nbsp;&nbsp;&nbsp; Contact &nbsp;&nbsp;&nbsp; EN</span></div>
+      <div class="issue mono">Monograph — Vol. 01 · Sarajevo</div>
+      <h3>Fatih<span>Škrijelj</span></h3>
+      <div class="deck">
+        <p>I design homes and interiors and make the renders, from the first sketch to the build.</p>
+        <div class="toc mono"><span><b>01</b>About</span><span><b>02</b>Services</span><span><b>03</b>Projects</span><span><b>04</b>Tools</span></div>
+      </div>
+    </div></div>
+  </section>
+</main>
+<p class="note">All three keep: 5 languages and Arabic RTL, light/dark themes, the admin and the project data, the AF mark, the sand accent, square corners. Only the visual layer and page layout change.</p>
+</body>
+</html>

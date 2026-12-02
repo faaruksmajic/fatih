@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { IBM_Plex_Sans_Arabic, Noto_Kufi_Arabic } from "next/font/google";
 import "../globals.css";
-// Apple-style design layer (preview). Remove this line to compare with the original.
+// Apple-style design layer: still supplies the projects rail and footer layout.
 import "../apple.css";
+// "Nacrt × Monografija" redesign on top. Remove this line to compare with the previous look.
+import "../nacrt.css";
 import { archivo, fontVariables, mono } from "@/app/fonts";
 import { PageLoader } from "@/components/PageLoader";
 import {
