@@ -100,3 +100,8 @@
   .cover-controls span { width: 120px }
   .cover-controls button { width: 44px; height: 44px }
 }
+/* The intro loader sits outside .site: give it the same paper and accent. */
+.page-loader {
+  --bg: light-dark(#f8f6f0, #1c1c1a);
+  --accent: light-dark(#a34424, #f1a17c);
+}

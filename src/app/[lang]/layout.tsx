@@ -7,7 +7,7 @@ import "../apple.css";
 // "Nacrt × Monografija" redesign on top. Remove this line to compare with the previous look.
 import "../nacrt.css";
 import { archivo, fontVariables, mono } from "@/app/fonts";
-import "../portfolio.css";
+import { PageLoader } from "@/components/PageLoader";
 import {
   LOCALES,
   OG_LOCALES,
@@ -31,6 +31,12 @@ const arabicSans = IBM_Plex_Sans_Arabic({
   weight: ["400", "500"],
 });
 
+
+/**
+ * The drafting intro plays once per visit: later page loads in the same tab
+ * session (such as switching language) skip it. Runs before first paint.
+ */
+const INTRO_ONCE = `try{var s=sessionStorage;if(s.getItem("fs-intro"))document.documentElement.classList.add("intro-seen");else s.setItem("fs-intro","1")}catch(e){}`;
 
 /** Applies a theme the visitor picked with the nav toggle before first paint, so there is no flash. */
 const THEME_INIT = `try{var t=localStorage.getItem("fs-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`;
@@ -91,6 +97,7 @@ export default async function SiteLayout({
 }: LayoutProps<"/[lang]">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
+  const dict = await getDictionary(lang);
   const fonts = [fontVariables];
   let fontVars: Record<string, string> | undefined;
   if (lang === "ar") {
@@ -109,13 +116,14 @@ export default async function SiteLayout({
       dir={dirOf(lang)}
       className={`${fonts.join(" ")} h-full antialiased`}
       style={fontVars}
-      // The theme script may set a data attribute before React hydrates.
+      // The intro script below may add a class before React hydrates.
       suppressHydrationWarning
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: THEME_INIT }} />
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT + INTRO_ONCE }} />
       </head>
       <body className="min-h-full flex flex-col bg-paper text-ink">
+        <PageLoader role={dict.loader.role} />
         {children}
       </body>
     </html>
