@@ -35,5 +35,6 @@ export const projectImages = pgTable("project_images", {
 export const siteSettings = pgTable("site_settings", {
   id: integer("id").primaryKey().default(1),
   cvUrl: text("cv_url"),
+  heroImages: jsonb("hero_images").$type<string[]>(),
   updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
 });

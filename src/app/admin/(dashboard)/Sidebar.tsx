@@ -4,10 +4,11 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AfMark } from "@/components/AfMark";
 import { SITE_URL } from "@/lib/seo";
-import { IconDoc, IconExternal, IconLogout, IconProjects, IconTag } from "../icons";
+import { IconDoc, IconExternal, IconLogout, IconPhoto, IconProjects, IconTag } from "../icons";
 
 const NAV_ITEMS = [
   { href: "/", label: "Projects", Icon: IconProjects },
+  { href: "/hero", label: "Hero", Icon: IconPhoto },
   { href: "/categories", label: "Categories", Icon: IconTag },
   { href: "/cv", label: "CV", Icon: IconDoc },
 ];
@@ -22,8 +23,12 @@ function isActive(pathname: string, href: string) {
  * From 900px up: a translucent sidebar the page scrolls beside.
  * Phones: a sticky top bar with the brand, and the sections as a segmented control.
  */
-export function Sidebar({ logoutAction }: { logoutAction: () => Promise<void> }) {
+export function Sidebar({ logoutAction, preview }: { preview: boolean; logoutAction: () => Promise<void> }) {
   const pathname = usePathname();
+  function openPreview(event: React.MouseEvent<HTMLAnchorElement>) {
+    event.preventDefault();
+    window.open(`http://127.0.0.1:${window.location.port}/bs`, "_blank", "noopener,noreferrer");
+  }
 
   return (
     <aside className="a-side">
@@ -36,7 +41,7 @@ export function Sidebar({ logoutAction }: { logoutAction: () => Promise<void> })
           </span>
         </Link>
         <div className="a-top-actions">
-          <a href={SITE_URL} target="_blank" rel="noreferrer" className="a-icon-btn" aria-label="View site">
+          <a href={SITE_URL} onClick={preview ? openPreview : undefined} target="_blank" rel="noreferrer" className="a-icon-btn" aria-label="View site">
             <IconExternal />
           </a>
           <form action={logoutAction}>
@@ -48,7 +53,7 @@ export function Sidebar({ logoutAction }: { logoutAction: () => Promise<void> })
       </div>
 
       <nav className="a-nav" aria-label="Sections">
-        {NAV_ITEMS.map(({ href, label, Icon }) => (
+        {NAV_ITEMS.filter(item => !preview || item.href === "/hero").map(({ href, label, Icon }) => (
           <Link
             key={href}
             href={href}
@@ -62,7 +67,7 @@ export function Sidebar({ logoutAction }: { logoutAction: () => Promise<void> })
       </nav>
 
       <div className="a-side-foot">
-        <a href={SITE_URL} target="_blank" rel="noreferrer" className="a-nav-link">
+        <a href={SITE_URL} onClick={preview ? openPreview : undefined} target="_blank" rel="noreferrer" className="a-nav-link">
           <IconExternal />
           View site
         </a>

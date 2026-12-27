@@ -1,0 +1,102 @@
+.site {
+  background-image: none;
+  --display-stretch: 100%;
+  --accent: light-dark(#a34424, #f1a17c);
+  --accent-hover: light-dark(#823317, #ffc09a);
+  --accent-rgb: 175 78 40;
+  --bg: light-dark(#f8f6f0, #1c1c1a);
+  --bg-rgb: 28 28 26;
+}
+:root[data-theme="light"] .site { --bg-rgb: 248 246 240 }
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) .site { --bg-rgb: 248 246 240 }
+}
+.site .nav { background: var(--bg); border-bottom: 1px solid var(--line-strong) }
+.site .nav-inner { max-width: none }
+.site .nav-links a, .site .btn {
+  font: 500 15px/1.25 var(--font-sans);
+  text-transform: none;
+  letter-spacing: 0;
+}
+.site .btn, .cover-links a:first-child {
+  background: var(--text);
+  color: var(--bg);
+  border-radius: 40px;
+  transition: transform .25s, background .25s;
+}
+.site .btn:hover, .cover-links a:first-child:hover { background: var(--accent); transform: translateY(-2px) }
+.site .theme-toggle, .site .lang-switch summary { border-radius: 32px }
+.cover {
+  display: grid;
+  grid-template-columns: 46% 54%;
+  min-height: 100svh;
+  padding: 88px 0 0;
+}
+.cover-copy {
+  align-self: center;
+  padding: 56px var(--gutter) 56px 6vw;
+}
+.discipline {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  color: var(--accent);
+  text-transform: uppercase;
+  font: 500 clamp(11px,.92vw,15px)/1.4 var(--font-mono);
+  letter-spacing: .1em;
+}
+.discipline:before { content: ""; width: 36px; height: 1px; background: currentColor }
+.site .cover h1, .site h2, .site .stat-value {
+  font: 400 clamp(40px,5vw,86px)/1 Georgia, "Times New Roman", serif;
+  text-transform: none;
+  letter-spacing: -.05em;
+}
+.site .cover h1 {
+  font-size: 11.1vw;
+  line-height: 1.03;
+  margin: 4vh 0;
+  letter-spacing: -.035em;
+  text-align: match-parent;
+}
+.cover h1 i { display: block; font-weight: 400; letter-spacing: -.045em }
+.summary { max-width: 39ch; font-size: clamp(16px,1.27vw,21px); color: var(--text-2); line-height: 1.55 }
+.cover-links { display: flex; align-items: center; flex-wrap: wrap; gap: 16px 2vw; margin-top: 4vh; font-size: 15px; font-weight: 500 }
+.cover-links a:first-child { display: flex; align-items: center; gap: 18px; padding: 15px 24px }
+.cover-links .arrow { width: 21px; height: 21px; transform: rotate(45deg) }
+.cover-links a:last-child { border-bottom: 1px solid; transition: color .2s }
+.cover-links a:last-child:hover { color: var(--accent) }
+.cover-art { position: relative; isolation: isolate; background: #61554b }
+.cover-art img { object-fit: cover; object-position: 53% center; z-index: -1 }
+.cover-controls {
+  position: absolute; inset: auto 0 0;
+  display: flex; align-items: center; gap: 10px;
+  padding: 95px 3vw 3vw;
+  background: linear-gradient(transparent,#130e098c);
+  color: white;
+}
+.cover-controls span { display: flex; align-items: center; gap: 14px; margin-right: auto; font: 14px var(--font-mono) }
+.cover-controls b { position: relative; height: 2px; background: white; transition: right .4s }
+.cover-controls span { width: min(15vw,200px); position: relative; justify-content: space-between }
+.cover-controls span:before { content:""; position:absolute; inset: 50% 30px auto; height: 2px; background: #ffffff66; transform: translateY(-50%) }
+.cover-controls b { position: absolute; left: 30px; width: auto; transform-origin: left }
+.cover-controls button {
+  display: grid; place-items: center; border: 1px solid #fffc; border-radius: 50%;
+  width: 50px; height: 50px; cursor: pointer; transition: .25s;
+}
+.cover-controls button:hover { background: white; color: #222 }
+@media (prefers-reduced-motion: no-preference) {
+  .cover-copy, .cover-art img { animation: arrive .7s ease-out }
+  @keyframes arrive { from { opacity: .25; translate: 0 8px } }
+}
+@media (max-width: 760px) {
+  .cover { grid-template-columns: 100%; padding-top: 80px }
+  .cover-copy { padding: 42px var(--gutter) 32px }
+  .site .cover h1 { font-size: 15vw; margin: 25px 0 }
+  .cover h1 i { display: inline }
+  .cover-links { margin-top: 24px; gap: 18px; font-size: 14px }
+  .cover-links a:first-child { padding: 13px 18px; gap: 10px }
+  .cover-art { min-height: 48svh }
+  .cover-controls { padding: 70px 20px 20px }
+  .cover-controls span { width: 120px }
+  .cover-controls button { width: 44px; height: 44px }
+}

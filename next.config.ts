@@ -1,6 +1,16 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  devIndicators: false,
+  allowedDevOrigins: ["backoffice.localhost"],
+  async rewrites() {
+    if (process.env.NODE_ENV !== "development") return [];
+    return { beforeFiles: [{
+      source: "/:path((?!api/|_next/|admin/|.*\\.).*)",
+      has: [{ type: "host", value: "backoffice\\.localhost" }],
+      destination: "/admin/:path",
+    }] };
+  },
   images: {
     remotePatterns: [{ protocol: "https", hostname: "*.public.blob.vercel-storage.com" }],
     // 75 is the default for everything; 90 is for the hero render, the first thing people see.

@@ -1,3 +1,4 @@
+import { publicHeroImages } from "@/db/hero";
 import Image from "next/image";
 import { Arrow, Hero } from "@/components/Hero";
 import { ProjectGrid } from "@/components/ProjectGrid";
@@ -70,10 +71,11 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   const t = await getDictionary(lang);
-  const [dbProjects, dbCategories, cvUrl] = await Promise.all([
+  const [dbProjects, dbCategories, cvUrl, photos] = await Promise.all([
     getProjectsSafe(),
     getCategoriesSafe(),
     getCvUrlSafe(),
+    publicHeroImages(),
   ]);
   const projects = withLocalSample(dbProjects);
   // Tabs: categories in their admin order, only those with at least one project.
@@ -92,7 +94,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         }}
       />
       <SiteNav email={EMAIL} lang={lang} t={t.nav} />
-      <Hero t={t.hero} />
+      <Hero photos={photos} t={t.hero} gallery={t.gallery} />
 
       {/* ABOUT */}
       <section

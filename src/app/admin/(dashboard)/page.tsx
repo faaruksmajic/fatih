@@ -1,3 +1,4 @@
+import { redirect } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import { getCategories, getCvUrl, getProjects } from "@/db/queries";
@@ -9,6 +10,7 @@ import { DeleteProjectButton } from "./DeleteProjectButton";
 export const dynamic = "force-dynamic";
 
 export default async function AdminProjectsPage() {
+  if (process.env.NODE_ENV === "development" && !process.env.DATABASE_URL) redirect("/hero");
   const [allProjects, categories, cvUrl] = await Promise.all([
     getProjects(),
     getCategories(),

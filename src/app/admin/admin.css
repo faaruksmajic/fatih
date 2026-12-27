@@ -1044,3 +1044,61 @@ select.a-input {
     backdrop-filter: none;
   }
 }
+
+.a-shell {
+  --a-bg: #f6f4ee;
+  --a-input: #f4f2ed;
+  --a-accent: #a34424;
+  --a-accent-rgb: 163 68 36;
+  --a-material: #fcfaf5;
+  --a-r-lg: 12px;
+  --a-r-md: 8px;
+  --a-r-sm: 6px;
+  --a-shadow: 0 0 0 1px var(--a-line);
+}
+@media (prefers-color-scheme: dark) {
+  .a-shell {
+    --a-bg: #1c1c1a;
+    --a-card: #262623;
+    --a-input: #33332f;
+    --a-material: #222220;
+    --a-accent: #f1a17c;
+    --a-accent-rgb: 241 161 124;
+    --a-text-2: #bdbab1;
+  }
+}
+.a-shell .a-title, .a-shell .a-stat-value, .a-shell .a-login-card h1 {
+  font: 400 clamp(36px,4vw,58px)/1.1 Georgia, serif;
+  letter-spacing: -.045em;
+}
+.a-shell .a-btn { border-radius: 30px }
+.hero-editor { min-width: 0 }
+.hero-bar, .hero-row, .hero-picker {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.hero-bar { margin: 20px 0; font-size: 14px }
+.hero-bar span { color: var(--a-text-2); margin-right: auto }
+.hero-picker { position: relative; cursor: pointer; color: var(--a-accent); font-weight: 600 }
+.hero-picker:focus-within { outline: 2px solid currentColor }
+.hero-picker svg { width: 18px; height: 18px }
+.hero-picker input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer }
+.hero-bar .hero-picker { padding: 12px 18px; border: 1px solid; border-radius: 30px }
+.hero-editor ol { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,360px),1fr)); gap: 20px }
+.hero-editor li { overflow: hidden; background: var(--a-card); border-radius: 12px; box-shadow: var(--a-shadow) }
+.hero-thumb { position: relative; aspect-ratio: 1.4; max-height: 48vh }
+.hero-thumb img { object-fit: cover; object-position: 53% center }
+.hero-row { padding: 12px; font-size: 14px; gap: 10px }
+.hero-row strong { margin-right: auto }
+.hero-row button { min-height: 36px; cursor: pointer }
+.hero-row button[aria-label] { width: 36px; border: 1px solid var(--a-line); border-radius: 50%; font-size: 19px }
+.hero-row button:hover:enabled { color: var(--a-accent) }
+.hero-row button:last-child { color: var(--a-danger) }
+.hero-row button:disabled { cursor: default; opacity: .35 }
+.hero-save { position: sticky; bottom: 0; background: var(--a-bg); border-top: 1px solid var(--a-line); padding: 18px 0 }
+@media (max-width: 540px) {
+  .a-nav .a-nav-link svg { display: none }
+  .a-nav .a-nav-link { padding: 0 4px }
+}

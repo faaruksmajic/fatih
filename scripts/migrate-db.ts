@@ -15,6 +15,7 @@ async function migrate() {
     return;
   }
   const sql = neon(url);
+  await sql`ALTER TABLE site_settings ADD COLUMN IF NOT EXISTS hero_images jsonb`;
 
   // Managed project categories (src/db/schema.ts → categories, projects.category_id).
   await sql`

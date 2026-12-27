@@ -70,9 +70,11 @@ function adminOrigin(request: NextRequest) {
 async function guardAdmin(request: NextRequest, adminPath: string) {
   const url = request.nextUrl.clone();
   url.pathname = adminPath;
+  const serve = () => process.env.NODE_ENV === "development" && requestHostname(request) === "backoffice.localhost"
+    ? NextResponse.next() : NextResponse.rewrite(url);
 
   if (adminPath === "/admin/login" || adminPath.startsWith("/admin/login/")) {
-    return NextResponse.rewrite(url);
+    return serve();
   }
 
   const token = request.cookies.get("admin_session")?.value;
@@ -86,5 +88,5 @@ async function guardAdmin(request: NextRequest, adminPath: string) {
     return NextResponse.redirect(login);
   }
 
-  return NextResponse.rewrite(url);
+  return serve();
 }

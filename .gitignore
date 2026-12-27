@@ -46,3 +46,7 @@ next-env.d.ts
 # local Claude Code settings
 .claude
 .taste-skill/
+
+# Local hero preview
+/public/hero-local/
+/.hero-local.json
