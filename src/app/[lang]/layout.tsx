@@ -6,6 +6,8 @@ import "../globals.css";
 import "../apple.css";
 // "Nacrt × Monografija" redesign on top. Remove this line to compare with the previous look.
 import "../nacrt.css";
+// The cover hero and the loader's colors.
+import "../portfolio.css";
 import { archivo, fontVariables, mono } from "@/app/fonts";
 import { PageLoader } from "@/components/PageLoader";
 import {
